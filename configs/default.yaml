@@ -1,0 +1,64 @@
+# Graph Zero Configuration (Zero LLM Extraction)
+
+paths:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  artifacts_dir: data/artifacts
+  manifest_path: data/processed/manifest.sqlite
+  chunks_path: data/processed/chunks.jsonl
+  embeddings_path: data/processed/embeddings.npy
+  embedding_ids_path: data/processed/embedding_ids.json
+  faiss_index_path: data/artifacts/faiss.index
+  graph_pickle_path: data/artifacts/graph.pkl
+  graph_html_path: data/artifacts/graph.html
+
+ingestion:
+  supported_extensions: [".pdf", ".docx", ".txt", ".md"]
+  remove_repeated_headers: true
+  repeated_line_ratio: 0.6
+  min_chunk_tokens: 40
+  target_chunk_tokens: 380
+  max_chunk_tokens: 512
+  chunk_overlap_tokens: 50
+  inject_heading_context: true
+
+embedding:
+  model_name: BAAI/bge-base-en-v1.5
+  dimension: 768
+  batch_size: 64
+  device: auto  # "auto" selects CUDA on RTX 3050 if available, else CPU
+  normalize_embeddings: true
+  query_instruction: "Represent this sentence for searching relevant passages: "
+
+graph:
+  backend: neo4j  # "neo4j" or "networkx"
+  similarity_threshold: 0.62
+  fallback_threshold: 0.50
+  k_candidates: 20
+  k_mutual: 10
+  max_semantic_degree: 15
+  weight_power: 1.0
+  exclude_adjacent_same_doc: true
+  leiden_resolution: 1.0
+  leiden_recompute_delta: 0.05
+
+retrieval:
+  strategy: community_mmr  # "vector" | "ppr" | "ppr_mmr" | "community_mmr"
+  top_seeds: 15
+  subgraph_hops: 2
+  ppr_alpha: 0.25
+  ppr_max_iter: 100
+  ppr_tol: 1.0e-6
+  hybrid_eta: 0.55
+  pool_size: 40
+  mmr_lambda: 0.72
+  community_penalty: 0.05
+  include_adjacent_chunk: false
+  token_budget: 4000
+  min_seed_similarity: 0.35
+
+generation:
+  provider: groq
+  model: openai/gpt-oss-120b
+  temperature: 0.1
+  max_tokens: 1024

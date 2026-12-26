@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Secrets & local environment
+.env
+.env.local
+.env.*.local
+
+# Generated data, raw documents, and artifacts
+data/raw/*
+!data/raw/.gitkeep
+data/processed/
+data/artifacts/
+data/raw/
+lib/
+*.index
+*.meta.json
+*.pkl
+*.npy
+*.jsonl
+*.sqlite
+*.sqlite3
+*.db
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
